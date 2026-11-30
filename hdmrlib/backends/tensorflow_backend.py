@@ -164,12 +164,8 @@ class TensorFlowBackend(BaseBackend):
             return tf.squeeze(overall_sum)
 
         def calculate_mse(self, order):
-            T_empr = self.calculate_approximation(order)
-            diff = self.G - T_empr
-            squared_error = tf.sqrt(tf.reduce_sum(tf.square(diff)))
-            num_elements = tf.size(self.G)
-            mse = squared_error / tf.cast(num_elements, tf.float64)
-            return float(mse)
+            from ..metrics import mean_squared_error
+            return mean_squared_error(self.G, self.calculate_approximation(order))
 
     # EMPR implementation
     class _EMPR:

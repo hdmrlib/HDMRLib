@@ -7,8 +7,7 @@ Testing for EMPR decomposition
 
 from hdmrlib import EMPR, set_backend
 import numpy as np
-from numpy.testing import assert_, assert_array_almost_equal, assert_raises
-
+from numpy.testing import assert_, assert_allclose, assert_array_almost_equal, assert_raises
 
 def test_empr_reconstruct():
     """Test for EMPR reconstruction"""

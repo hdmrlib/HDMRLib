@@ -152,12 +152,9 @@ class NumPyBackend(BaseBackend):
             return np.squeeze(overall_sum)
 
         def calculate_mse(self, order):
-            T_empr = self.calculate_approximation(order)
-            squared_error = np.linalg.norm(self.G - T_empr, ord='fro')
-            num_elements = self.G.size
-            mse = squared_error / num_elements
-            return float(mse)
-
+            from ..metrics import mean_squared_error
+            return mean_squared_error(self.G, self.calculate_approximation(order))
+            
     # EMPR implementation
     class _EMPR:
         def __init__(self, G, supports='das', custom_supports=None):

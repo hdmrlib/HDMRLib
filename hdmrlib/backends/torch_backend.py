@@ -162,11 +162,8 @@ class TorchBackend(BaseBackend):
             return torch.squeeze(overall_sum)
 
         def calculate_mse(self, order):
-            T_empr = self.calculate_approximation(order)
-            squared_error = torch.norm(self.G - T_empr, p='fro')
-            num_elements = torch.numel(self.G)
-            mse = squared_error / num_elements
-            return mse.item()
+            from ..metrics import mean_squared_error
+            return mean_squared_error(self.G, self.calculate_approximation(order))
 
     # EMPR implementation
     class _EMPR:
