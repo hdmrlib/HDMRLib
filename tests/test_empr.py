@@ -253,8 +253,9 @@ def test_empr_calculate_mse_via_model():
     set_backend('numpy')
     np.random.seed(42)
 
-    tensor = np.random.rand(3, 3, 3)
+    tensor = np.random.rand(4, 5, 6)
     model = EMPR(tensor)
     mse = model._model.calculate_mse(2)
+    expected = np.mean((tensor - model.reconstruct(order=2)) ** 2)
     assert_(isinstance(mse, float))
-    assert_(mse >= 0)
+    assert_allclose(mse, expected, rtol=1e-12)

@@ -7,8 +7,9 @@ Testing for backend functionality
 
 from hdmrlib import HDMR, EMPR, set_backend, get_backend
 from hdmrlib.backends import available_backends
+from hdmrlib.metrics import mean_squared_error
 import numpy as np
-from numpy.testing import assert_, assert_array_almost_equal
+from numpy.testing import assert_, assert_allclose, assert_array_almost_equal
 import pytest
 
 
@@ -435,13 +436,15 @@ def test_torch_calculate_mse():
     np.random.seed(42)
     tensor = np.random.rand(3, 3, 3)
 
-    hdmr_mse = HDMR(tensor)._model.calculate_mse(2)
+    hdmr = HDMR(tensor)
+    hdmr_mse = hdmr._model.calculate_mse(2)
     assert_(isinstance(hdmr_mse, float))
-    assert_(hdmr_mse >= 0)
+    assert_allclose(hdmr_mse, mean_squared_error(tensor, hdmr.reconstruct(order=2)), rtol=1e-12)
 
-    empr_mse = EMPR(tensor)._model.calculate_mse(2)
+    empr = EMPR(tensor)
+    empr_mse = empr._model.calculate_mse(2)
     assert_(isinstance(empr_mse, float))
-    assert_(empr_mse >= 0)
+    assert_allclose(empr_mse, mean_squared_error(tensor, empr.reconstruct(order=2)), rtol=1e-12)
 
     set_backend('numpy')
 
@@ -635,13 +638,15 @@ def test_tf_calculate_mse():
     np.random.seed(42)
     tensor = np.random.rand(3, 3, 3)
 
-    hdmr_mse = HDMR(tensor)._model.calculate_mse(2)
+    hdmr = HDMR(tensor)
+    hdmr_mse = hdmr._model.calculate_mse(2)
     assert_(isinstance(hdmr_mse, float))
-    assert_(hdmr_mse >= 0)
+    assert_allclose(hdmr_mse, mean_squared_error(tensor, hdmr.reconstruct(order=2)), rtol=1e-12)
 
-    empr_mse = EMPR(tensor)._model.calculate_mse(2)
+    empr = EMPR(tensor)
+    empr_mse = empr._model.calculate_mse(2)
     assert_(isinstance(empr_mse, float))
-    assert_(empr_mse >= 0)
+    assert_allclose(empr_mse, mean_squared_error(tensor, empr.reconstruct(order=2)), rtol=1e-12)
 
     set_backend('numpy')
 

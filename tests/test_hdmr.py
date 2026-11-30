@@ -7,7 +7,7 @@ Testing for HDMR decomposition
 
 from hdmrlib import HDMR, set_backend
 import numpy as np
-from numpy.testing import assert_, assert_array_almost_equal, assert_raises
+from numpy.testing import assert_, assert_allclose, assert_array_almost_equal, assert_raises
 
 
 def test_hdmr_reconstruct():
@@ -319,12 +319,13 @@ def test_hdmr_custom_supports_wrong_length_raises():
 
 
 def test_hdmr_calculate_mse_via_model():
-    """Test the internal calculate_mse method (uses 2D tensor since ord='fro' requires matrix)"""
+    """Test that the internal calculate_mse method returns the conventional MSE"""
     set_backend('numpy')
     np.random.seed(42)
 
-    tensor = np.random.rand(5, 5)
+    tensor = np.random.rand(4, 5, 6)
     model = HDMR(tensor)
     mse = model._model.calculate_mse(2)
+    expected = np.mean((tensor - model.reconstruct(order=2)) ** 2)
     assert_(isinstance(mse, float))
-    assert_(mse >= 0)
+    assert_allclose(mse, expected, rtol=1e-12)

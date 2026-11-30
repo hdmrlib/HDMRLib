@@ -7,7 +7,7 @@ HDMRLib: High Dimensional Model Representation and Enhanced Multivariate Product
 A Python library for tensor decomposition using HDMR and EMPR methods with multi-backend support.
 """
 
-__version__ = "0.1.2"
+__version__ = "1.0.1"
 __author__ = "HDMRLib Contributors"
 __license__ = "MIT"
 

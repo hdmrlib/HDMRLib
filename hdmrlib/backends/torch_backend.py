@@ -283,11 +283,8 @@ class TorchBackend(BaseBackend):
             return torch.squeeze(overall_sum)
 
         def calculate_mse(self, order):
-            T_empr = self.calculate_approximation(order)
-            squared_error = torch.norm(self.G - T_empr, p=2)
-            num_elements = torch.numel(self.G)
-            mse = squared_error / num_elements
-            return float(mse)
+            from ..metrics import mean_squared_error
+            return mean_squared_error(self.G, self.calculate_approximation(order))
 
     def get_hdmr_model(self, tensor, **kwargs):
         """Return an HDMR model instance for reconstruction."""

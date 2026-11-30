@@ -283,11 +283,8 @@ class TensorFlowBackend(BaseBackend):
             return tf.squeeze(overall_sum)
 
         def calculate_mse(self, order):
-            T_empr = self.calculate_approximation(order)
-            squared_error = tf.norm(self.G - T_empr, ord=2)
-            num_elements = tf.size(self.G)
-            mse = squared_error / tf.cast(num_elements, tf.float64)
-            return float(mse)
+            from ..metrics import mean_squared_error
+            return mean_squared_error(self.G, self.calculate_approximation(order))
 
     def get_hdmr_model(self, tensor, **kwargs):
         """Return an HDMR model instance for reconstruction."""
