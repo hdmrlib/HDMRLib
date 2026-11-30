@@ -12,11 +12,11 @@ permissions:
 jobs:
   numpy-tests:
     name: NumPy tests (Python ${{ matrix.python-version }})
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.9", "3.10", "3.11"]
+        python-version: ["3.10", "3.11", "3.12"]
     env:
       MPLCONFIGDIR: /tmp/matplotlib
     steps:
@@ -43,7 +43,7 @@ jobs:
 
   full-backend-tests:
     name: Full backend tests (torch + tensorflow)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: numpy-tests
     env:
       MPLCONFIGDIR: /tmp/matplotlib
